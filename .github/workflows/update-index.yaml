@@ -2,20 +2,31 @@ name: Spack buildcache update index
 
 on: workflow_dispatch
 
+permissions: {}
+
+# Never run at the same time as a build: both write to the same image.
+concurrency:
+  group: github-actions-buildcache
+  cancel-in-progress: false
+
 env:
   SPACK_BACKTRACE: please
 
 jobs:
   update-index:
+    name: Update index
     runs-on: ubuntu-22.04
     permissions:
-      packages: write
+      contents: read  # checkout
+      packages: write  # push binaries and the index to ghcr.io/spack/github-actions-buildcache
     steps:
     - name: Checkout
-      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
 
     - name: Setup Spack
-      uses: spack/setup-spack@v3
+      uses: spack/setup-spack@16b756799ede8b28951287f89bcd3fdb32ec1ca3 # v3.0.0
 
     - name: Update index
       env:

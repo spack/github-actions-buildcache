@@ -27,8 +27,7 @@ spack:
       root: /opt/spack
       padded_length: 128
   packages:
-    all:
-      require: target=x86_64_v3
+    # The target (x86_64_v3 or armv8.2a) is required per architecture in the build workflow.
     c:
       prefer: [gcc@10]
     cxx:

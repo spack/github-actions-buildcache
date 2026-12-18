@@ -4,7 +4,8 @@ This repo provides a buildcache to speed up Spack in your GitHub Actions.
 
 Currently it provides binaries from Spack `develop` for
 
-- `%gcc@10 ^glibc@2.35 target=x86_64_v3`
+- `%gcc@10 ^glibc@2.35 target=x86_64_v3` (built on `ubuntu-22.04`)
+- `%gcc@10 ^glibc@2.35 target=armv8.2a` (built on `ubuntu-22.04-arm`)
 
 which are compatible with
 
@@ -27,7 +28,7 @@ spack:
 
   packages:
     all:
-      require: 'target=x86_64_v3'
+      require: 'target=x86_64_v3'  # or 'target=armv8.2a' on arm64 runners
 ```
 
 and Spack install it in a GitHub Action:
@@ -42,7 +43,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Setup Spack
       uses: spack/setup-spack@v3
@@ -54,7 +55,7 @@ jobs:
       run: spack -e . install
 
     - name: Run
-        run: ./my_view/bin/python3 -c 'print("hello world")'
+      run: ./my_view/bin/python3 -c 'print("hello world")'
 ```
 
 ## Caching your own binaries
@@ -144,7 +145,10 @@ Since compiling software in GitHub actions is relatively slow, this stack is
 built using `concretizer:reuse:dependencies`. That means that the latest
 versions of the packages listed in [spack.yaml](spack.yaml) are built, but
 their dependencies are only updated when a package compatibility rule requires
-it. The stack is currently built on demand, not on a schdule.
+it. The stack is rebuilt weekly, on every push to `main`, and on demand.
+
+Spack does not reuse binaries of versions that have since been deprecated in the
+package repository, so the weekly rebuild also replaces those.
 
 ## License
 

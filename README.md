@@ -14,6 +14,9 @@ which require `gcc-runtime@10:` and `glibc@2.35:`, so they are compatible with
 - RHEL 10 and later
 - Fedora 36 and later
 
+The cache requires Spack 1.3 or later (`spack/setup-spack@v4`): Spack 1.2 and earlier cannot
+read its index, and build from source instead.
+
 To use it, add an environment `spack.yaml` to the root of your own repository
 
 ```yaml
@@ -46,7 +49,7 @@ jobs:
       uses: actions/checkout@v7
 
     - name: Setup Spack
-      uses: spack/setup-spack@v3
+      uses: spack/setup-spack@v4
 
     - name: Concretize
       run: spack -e . concretize

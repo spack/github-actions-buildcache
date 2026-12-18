@@ -49,7 +49,7 @@ jobs:
         persist-credentials: false
 
     - name: Setup Spack
-      uses: spack/setup-spack@16b756799ede8b28951287f89bcd3fdb32ec1ca3 # v3.0.0
+      uses: spack/setup-spack@e05bc5fa064a33c18d30e76b797adbb8e112baa0 # v4.0.0
 
     # The arm64 runner image ships gcc and g++ 10, but no gfortran.
     - name: Install gfortran-10
@@ -108,7 +108,7 @@ jobs:
         persist-credentials: false
 
     - name: Setup Spack
-      uses: spack/setup-spack@16b756799ede8b28951287f89bcd3fdb32ec1ca3 # v3.0.0
+      uses: spack/setup-spack@e05bc5fa064a33c18d30e76b797adbb8e112baa0 # v4.0.0
 
     - name: Update index
       env:

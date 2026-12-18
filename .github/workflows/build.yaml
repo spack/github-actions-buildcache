@@ -78,10 +78,9 @@ jobs:
       run: spack -e . -v concretize
       if: ${{ github.event.inputs.name == 'false' || github.event_name != 'workflow_dispatch' }}
 
+    # Spack's installer builds packages in parallel by itself.
     - name: Install
-      run: |
-        spack -e . env depfile -o Makefile
-        make -Orecurse -j $(($(nproc) + 1))
+      run: spack -e . install
 
     # The index is updated once both architectures are pushed, see below.
     - name: Push packages

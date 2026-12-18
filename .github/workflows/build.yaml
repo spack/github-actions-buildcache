@@ -18,9 +18,11 @@ on:
 permissions: {}
 
 # Never run two builds (or a build and an index update) at once: they write to the same image.
+# A newer build supersedes an older one, which is cancelled. A cancelled run pushes nothing and
+# leaves the index alone, so the next run starts from the cache as it was.
 concurrency:
   group: github-actions-buildcache
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 env:
   SPACK_BACKTRACE: please

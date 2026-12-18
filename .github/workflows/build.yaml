@@ -84,12 +84,13 @@ jobs:
     - name: Install
       run: spack -e . install
 
-    # The index is updated once both architectures are pushed, see below.
+    # The index is updated once both architectures are pushed, see below. Build dependencies of
+    # specs installed from the cache are not installed, so allow those to be missing.
     - name: Push packages
       env:
         GITHUB_USER: ${{ github.actor }}
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: spack -e . buildcache push -j $(($(nproc) + 1)) --base-image ubuntu:22.04 github-actions-buildcache
+      run: spack -e . buildcache push -j $(($(nproc) + 1)) --allow-missing --base-image ubuntu:22.04 github-actions-buildcache
       if: ${{ !cancelled() }}
 
   update-index:

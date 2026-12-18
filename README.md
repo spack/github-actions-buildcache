@@ -4,14 +4,14 @@ This repo provides a buildcache to speed up Spack in your GitHub Actions.
 
 Currently it provides binaries from Spack `develop` for
 
-- `%gcc@10 ^glibc@2.35 target=x86_64_v3` (built on `ubuntu-22.04`)
-- `%gcc@10 ^glibc@2.35 target=armv8.2a` (built on `ubuntu-22.04-arm`)
+- `target=x86_64_v3` (built on `ubuntu-22.04`)
+- `target=armv8.2a` (built on `ubuntu-22.04-arm`)
 
-which are compatible with
+which require `gcc-runtime@10:` and `glibc@2.35:`, so they are compatible with
 
 - Ubuntu 22.04 and later
 - Debian 12 and later
-- RHEL 9 and later
+- RHEL 10 and later
 - Fedora 36 and later
 
 To use it, add an environment `spack.yaml` to the root of your own repository

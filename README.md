@@ -141,11 +141,10 @@ If you want to make more packages available, contribute to
 
 ## Build strategy
 
-Since compiling software in GitHub actions is relatively slow, this stack is
-built using `concretizer:reuse:dependencies`. That means that the latest
-versions of the packages listed in [spack.yaml](spack.yaml) are built, but
-their dependencies are only updated when a package compatibility rule requires
-it. The stack is rebuilt weekly, on every push to `main`, and on demand.
+Since compiling software in GitHub actions is relatively slow, the stack is
+concretized with Spack's default reuse, so binaries already in the cache are
+reused and only what changed is built. The stack is rebuilt weekly, on every
+push to `main`, and on demand.
 
 Spack does not reuse binaries of versions that have since been deprecated in the
 package repository, so the weekly rebuild also replaces those.
